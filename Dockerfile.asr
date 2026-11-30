@@ -1,0 +1,27 @@
+# Optional GPU-accelerated ASR profile (SPEC section 4). Off by default --
+# docker-compose.yml only builds this when the "asr" profile is requested.
+# Needs an NVIDIA GPU + nvidia-container-toolkit on the host.
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /srv
+
+COPY requirements.txt requirements-asr.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-asr.txt
+
+COPY app/ ./app/
+COPY content/ ./content/
+COPY seed/ ./seed/
+
+EXPOSE 8080
+
+ENV MAATU_ASR_DEVICE=cuda
+# Without this, the model cache defaults to ~/.cache/huggingface, which is
+# NOT in the mounted volume -- every container recreate re-downloads ~3GB.
+# /srv/data is the app-asr-data volume, so this persists across rebuilds.
+ENV HF_HOME=/srv/data/hf_cache
+
+CMD ["python3", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]

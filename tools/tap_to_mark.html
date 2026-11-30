@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Maatu - tap-to-mark (S1 fallback)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.3rem; margin-bottom: 0; }
+  .hint { color: #666; font-size: 0.9rem; margin-top: 0.25rem; }
+  textarea { width: 100%; height: 4rem; font-size: 1rem; margin-top: 0.5rem; }
+  audio { width: 100%; margin-top: 1rem; }
+  .tapzone { margin-top: 1rem; padding: 2rem; text-align: center; border: 2px dashed #999; border-radius: 10px; background: #fafafa; font-size: 1.2rem; cursor: pointer; user-select: none; }
+  .tapzone:active { background: #eee; }
+  .status { margin-top: 1rem; font-family: monospace; font-size: 0.95rem; white-space: pre-wrap; background: #f4f4f4; padding: 0.75rem; border-radius: 6px; max-height: 240px; overflow-y: auto; }
+  button { font-size: 1rem; padding: 0.5rem 1rem; margin-top: 1rem; margin-right: 0.5rem; }
+  .warn { color: #a33; }
+</style>
+</head>
+<body>
+  <h1>Tap-to-mark word timing</h1>
+  <p class="hint">
+    S1 fallback tool (SPEC section 5). Load an audio file, paste the transcript as space-separated words,
+    play the audio, and press <b>Space</b> (or tap the box) the instant each word starts. Word N's end time
+    is word N+1's tap, so each tap marks a boundary, not a duration.
+  </p>
+
+  <input type="file" id="audioFile" accept="audio/*" />
+  <audio id="player" controls></audio>
+
+  <textarea id="transcript" placeholder="Paste the transcript here, e.g.: ನಾನು ಕನ್ನಡ ಮಾತನಾಡುತ್ತೇನೆ"></textarea>
+
+  <div class="tapzone" id="tapzone" tabindex="0">Click here, then press SPACE at each word's start (or tap this box)</div>
+
+  <div>
+    <button id="undoBtn">Undo last tap</button>
+    <button id="resetBtn">Reset taps</button>
+    <button id="exportBtn">Export JSON</button>
+  </div>
+
+  <div class="status" id="status">0 taps recorded.</div>
+
+<script>
+  const audioFileInput = document.getElementById('audioFile');
+  const player = document.getElementById('player');
+  const transcriptEl = document.getElementById('transcript');
+  const tapzone = document.getElementById('tapzone');
+  const statusEl = document.getElementById('status');
+
+  let taps = [];
+
+  audioFileInput.addEventListener('change', () => {
+    const file = audioFileInput.files[0];
+    if (file) {
+      player.src = URL.createObjectURL(file);
+    }
+  });
+
+  function recordTap() {
+    if (player.paused) return;
+    taps.push(player.currentTime);
+    renderStatus();
+  }
+
+  tapzone.addEventListener('mousedown', recordTap);
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== transcriptEl) {
+      e.preventDefault();
+      recordTap();
+    }
+  });
+
+  document.getElementById('undoBtn').addEventListener('click', () => {
+    taps.pop();
+    renderStatus();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    taps = [];
+    renderStatus();
+  });
+
+  function words() {
+    return transcriptEl.value.trim().split(/\s+/).filter(Boolean);
+  }
+
+  function renderStatus() {
+    const w = words();
+    let msg = `${taps.length} taps recorded. ${w.length} words in transcript.`;
+    if (taps.length !== w.length && w.length > 0) {
+      msg += `\n(Mismatch: need exactly one tap per word before exporting.)`;
+    }
+    msg += '\n\n' + taps.map((t, i) => `${i}: ${t.toFixed(3)}s${w[i] ? '  ' + w[i] : ''}`).join('\n');
+    statusEl.textContent = msg;
+  }
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const w = words();
+    if (w.length === 0) {
+      alert('Paste the transcript first.');
+      return;
+    }
+    if (taps.length !== w.length) {
+      alert(`Tap count (${taps.length}) does not match word count (${w.length}). Fix before exporting.`);
+      return;
+    }
+    const duration = player.duration || taps[taps.length - 1] + 1;
+    const result = w.map((text, i) => ({
+      idx: i,
+      text_draft: null,
+      text_corrected: text,
+      roman: null,
+      start_ms: Math.round(taps[i] * 1000),
+      end_ms: Math.round((i + 1 < taps.length ? taps[i + 1] : duration) * 1000),
+    }));
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'word_times.json';
+    a.click();
+  });
+
+  renderStatus();
+</script>
+</body>
+</html>

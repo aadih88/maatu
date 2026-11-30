@@ -1,0 +1,50 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./seed:/srv/seed:ro
+      # Private family audio: mounted read-only, never COPY'd into the image
+      # (see Dockerfile and .dockerignore). AUDIO_DIR on the host picks the
+      # source directory (default ./seed_raw, which is gitignored); if it
+      # doesn't exist yet, Docker creates it empty, so a clean clone with no
+      # recordings still starts and shows the no-audio empty state.
+      - ${AUDIO_DIR:-./seed_raw}:/srv/audio:ro
+      - app-data:/srv/data
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+      - AUDIO_DIR=/srv/audio
+
+  # Optional, off by default: real ASR scoring on an NVIDIA GPU instead of the
+  # fast side-by-side-compare fallback. Needs nvidia-container-toolkit on the
+  # host. Run with: docker compose --profile asr up -d app-asr
+  # Separate port (8081) so it never collides with the default `app` service.
+  app-asr:
+    build:
+      context: .
+      dockerfile: Dockerfile.asr
+    profiles: ["asr"]
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./seed:/srv/seed:ro
+      - ${AUDIO_DIR:-./seed_raw}:/srv/audio:ro
+      - app-asr-data:/srv/data
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - MAATU_ASR_DEVICE=cuda
+      - AUDIO_DIR=/srv/audio
+
+volumes:
+  app-data:
+  app-asr-data:
+
+# Outbound-call-free is a property of the app code (no CDN assets, no external
+# API calls), checked by the S3/F1 offline test — not enforced by Docker
+# networking here, since the browser still needs inbound access to :8080.
+#
+# align profile (forced alignment, e.g. ctc-forced-aligner + MMS weights) is
+# not built -- S1 took the manual tap-to-mark fallback instead (see
+# docs/decisions.md), so there was nothing for an align profile to wrap.

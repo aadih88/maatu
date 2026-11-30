@@ -1,0 +1,262 @@
+{
+  "speakers": {
+    "aditya": {
+      "name": "Aditya",
+      "consent_scope": "private_family",
+      "consent_audio": "consent_aditya.m4a"
+    },
+    "mother": {
+      "name": "Aditya's mother",
+      "consent_scope": "private_local",
+      "consent_audio": "consent_mother.mp3"
+    }
+  },
+  "lessons": [
+    {
+      "id": "namaskara",
+      "order": 1,
+      "speaker": "aditya",
+      "type": "phrase",
+      "category": "First phrases",
+      "title": "A warm hello",
+      "description": "Greet someone and ask how they are.",
+      "kannada": "ನಮಸ್ಕಾರ",
+      "roman": "namaskāra",
+      "meaning_en": "Hello / Greetings",
+      "meaning_hi": "नमस्ते / अभिवादन",
+      "words": [
+        {
+          "idx": 0,
+          "kannada": "ನಮಸ್ಕಾರ",
+          "roman": "namaskāra",
+          "start_ms": 150,
+          "end_ms": 1270
+        }
+      ],
+      "audio": {
+        "phrase": "trimmed/00_namaskara_aditya.wav",
+        "meaning_en": "trimmed/00_namaskara_meaning_en_aditya.wav",
+        "meaning_hi": "trimmed/00_namaskara_meaning_hi_aditya.wav"
+      },
+      "sentence": {
+        "kannada": "ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಿ?",
+        "roman": "namaskāra, nīvu hēgiddīri?",
+        "meaning_en": "Hello, how are you?",
+        "meaning_hi": "नमस्ते, आप कैसे हैं?",
+        "words": [
+          {
+            "idx": 0,
+            "kannada": "ನಮಸ್ಕಾರ",
+            "roman": "namaskāra",
+            "start_ms": 150,
+            "end_ms": 970
+          },
+          {
+            "idx": 1,
+            "kannada": "ನೀವು",
+            "roman": "nīvu",
+            "start_ms": 1850,
+            "end_ms": 2230
+          },
+          {
+            "idx": 2,
+            "kannada": "ಹೇಗಿದ್ದೀರಿ?",
+            "roman": "hēgiddīri?",
+            "start_ms": 2710,
+            "end_ms": 3710
+          }
+        ],
+        "audio": {
+          "phrase": "trimmed/01_namaskara_sentence_aditya.wav",
+          "meaning_en": "trimmed/01_namaskara_sentence_meaning_en_aditya.wav",
+          "meaning_hi": "trimmed/01_namaskara_sentence_meaning_hi_aditya.wav"
+        }
+      }
+    },
+    {
+      "id": "chaha",
+      "order": 2,
+      "speaker": "aditya",
+      "type": "phrase",
+      "category": "Everyday life",
+      "title": "At the chai shop",
+      "description": "Order tea and make a small request.",
+      "kannada": "ಒಂದು ಚಹಾ ಕೊಡಿ",
+      "roman": "ondu chahā koḍi",
+      "meaning_en": "Please give (me) one chai.",
+      "meaning_hi": null,
+      "words": [
+        {
+          "idx": 0,
+          "kannada": "ಒಂದು",
+          "roman": "ondu",
+          "start_ms": 150,
+          "end_ms": 650
+        },
+        {
+          "idx": 1,
+          "kannada": "ಚಹಾ",
+          "roman": "chahā",
+          "start_ms": 970,
+          "end_ms": 1390
+        },
+        {
+          "idx": 2,
+          "kannada": "ಕೊಡಿ",
+          "roman": "koḍi",
+          "start_ms": 1670,
+          "end_ms": 2030
+        }
+      ],
+      "audio": {
+        "phrase": "trimmed/02_chaha_aditya.wav",
+        "meaning_en": "trimmed/02_chaha_meaning_en_aditya.wav",
+        "meaning_hi": "trimmed/02_chaha_meaning_hi_aditya.wav"
+      }
+    },
+    {
+      "id": "metro",
+      "order": 3,
+      "speaker": "aditya",
+      "type": "phrase",
+      "category": "Getting around",
+      "title": "Finding your way",
+      "description": "Ask where the metro station is.",
+      "kannada": "ಮೆಟ್ರೋ ಎಲ್ಲಿದೆ?",
+      "roman": "metro ellide?",
+      "meaning_en": "Where is the metro?",
+      "meaning_hi": null,
+      "words": [
+        {
+          "idx": 0,
+          "kannada": "ಮೆಟ್ರೋ",
+          "roman": "metro",
+          "start_ms": 150,
+          "end_ms": 730
+        },
+        {
+          "idx": 1,
+          "kannada": "ಎಲ್ಲಿದೆ?",
+          "roman": "ellide?",
+          "start_ms": 1090,
+          "end_ms": 1730
+        }
+      ],
+      "audio": {
+        "phrase": "trimmed/03_metro_aditya.wav",
+        "meaning_en": "trimmed/03_metro_meaning_en_aditya.wav",
+        "meaning_hi": "trimmed/03_metro_meaning_hi_aditya.wav"
+      }
+    },
+    {
+      "id": "dhanyavadagalu",
+      "order": 4,
+      "speaker": "aditya",
+      "type": "phrase",
+      "category": "First phrases",
+      "title": "A little thank you",
+      "description": "Say thanks, warmly and naturally.",
+      "kannada": "ಧನ್ಯವಾದಗಳು",
+      "roman": "dhanyavādagaḷu",
+      "meaning_en": "Thank you.",
+      "meaning_hi": null,
+      "words": [
+        {
+          "idx": 0,
+          "kannada": "ಧನ್ಯವಾದಗಳು",
+          "roman": "dhanyavādagaḷu",
+          "start_ms": 150,
+          "end_ms": 1670
+        }
+      ],
+      "audio": {
+        "phrase": "trimmed/04_dhanyavadagalu_aditya.wav",
+        "meaning_en": "trimmed/04_dhanyavadagalu_meaning_en_aditya.wav",
+        "meaning_hi": "trimmed/04_dhanyavadagalu_meaning_hi_aditya.wav"
+      }
+    },
+    {
+      "id": "panchanga",
+      "order": 5,
+      "speaker": "mother",
+      "type": "long_form",
+      "category": "Listen and repeat",
+      "title": "A panchanga reading",
+      "description": "Listen and repeat, phrase by phrase. No transcript or script lens for this one yet.",
+      "audio": {
+        "full": "trimmed/panchanga_mother.wav"
+      },
+      "segments": []
+    },
+    {
+      "id": "recipe",
+      "order": 6,
+      "speaker": "mother",
+      "type": "long_form",
+      "category": "Listen and repeat",
+      "title": "A recipe, in her words",
+      "description": "Listen and repeat, phrase by phrase. No transcript or script lens for this one yet.",
+      "audio": {
+        "full": "trimmed/recipe_mother.wav"
+      },
+      "segments": [
+        {
+          "idx": 0,
+          "start_ms": 170,
+          "end_ms": 3770,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 1,
+          "start_ms": 4370,
+          "end_ms": 12270,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 2,
+          "start_ms": 12670,
+          "end_ms": 21470,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 3,
+          "start_ms": 22070,
+          "end_ms": 31870,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 4,
+          "start_ms": 32270,
+          "end_ms": 44970,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 5,
+          "start_ms": 45270,
+          "end_ms": 52770,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 6,
+          "start_ms": 53170,
+          "end_ms": 67370,
+          "gist": null,
+          "roman": null
+        },
+        {
+          "idx": 7,
+          "start_ms": 67770,
+          "end_ms": 82180,
+          "gist": null,
+          "roman": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+.git
+.env
+__pycache__
+*.pyc
+tests
+docs
+.pytest_cache
+
+# Private family audio and any local audio dir -- never baked into an image.
+# Mounted read-only at run time instead (see docker-compose.yml, AUDIO_DIR).
+seed_raw/
+local_audio/
+
+# No audio file of any kind in the image, ever. Docker's dockerignore,
+# unlike gitignore, only matches a bare *.ext pattern at the context root --
+# it does NOT recurse into subdirectories without an explicit **/ prefix
+# (verified empirically; this bit us once already, see docs/decisions.md).
+**/*.m4a
+**/*.wav
+**/*.mp3
+**/*.ogg
+**/*.aac
+**/*.flac
+**/*.opus
+**/*.aiff
+
+# design/v0 is a Next.js source tree for reference/porting, not something the
+# default image needs to build.
+design/
+node_modules/
+.next/
+out/

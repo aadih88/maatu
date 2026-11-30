@@ -1,0 +1,38 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.venv/
+data/
+.claude/
+design-samples/
+seed/raw/
+
+# Private family audio (rule 13, CLAUDE.md): never committed. AUDIO_DIR
+# defaults to seed_raw/ and is mounted read-only by Docker Compose, never
+# copied into an image.
+seed_raw/
+local_audio/
+
+# No audio file of any kind, anywhere in the repo, ever.
+*.m4a
+*.wav
+*.mp3
+*.ogg
+*.aac
+*.flac
+*.opus
+*.aiff
+
+# Node/Next.js build output (design/v0)
+node_modules/
+.next/
+out/
+
+# Internal working docs and design source -- kept locally, not published.
+# Judge-relevant pieces (licences, no-audio-state screenshots) live at the
+# repo root / assets/ instead, and the README carries the vision/context
+# a judge needs, so nothing load-bearing is lost from the public repo.
+docs/
+design/

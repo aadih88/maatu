@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Maatu - tap-to-mark segments (phrase-level, for mother's lessons)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.3rem; margin-bottom: 0; }
+  .hint { color: #666; font-size: 0.9rem; margin-top: 0.25rem; }
+  textarea { width: 100%; height: 8rem; font-size: 0.95rem; margin-top: 0.5rem; }
+  audio { width: 100%; margin-top: 1rem; }
+  .tapzone { margin-top: 1rem; padding: 2rem; text-align: center; border: 2px dashed #999; border-radius: 10px; background: #fafafa; font-size: 1.2rem; cursor: pointer; user-select: none; }
+  .tapzone:active { background: #eee; }
+  .status { margin-top: 1rem; font-family: monospace; font-size: 0.95rem; white-space: pre-wrap; background: #f4f4f4; padding: 0.75rem; border-radius: 6px; max-height: 280px; overflow-y: auto; }
+  button { font-size: 1rem; padding: 0.5rem 1rem; margin-top: 1rem; margin-right: 0.5rem; }
+  .warn { color: #a33; }
+</style>
+</head>
+<body>
+  <h1>Tap-to-mark segment timing (phrase-level)</h1>
+  <p class="hint">
+    For the mother's long-form lessons (panchanga, recipe) -- phrase-level segments only, 4 to 8 per
+    clip, not word-level. Load the audio, paste one gist per line (this can be the output of
+    <code>tools/import_mother_notes.py</code>, one segment description per line, in order), play the
+    audio, and press <b>Space</b> (or tap the box) at the start of each segment. Segment N's end time
+    is segment N+1's tap, so each tap marks a boundary, not a duration.
+  </p>
+
+  <input type="file" id="audioFile" accept="audio/*" />
+  <audio id="player" controls></audio>
+
+  <textarea id="transcript" placeholder="One gist per line, in order, e.g.:&#10;the date and the moon phase&#10;the day's auspicious times&#10;(leave a line blank if there's no gist yet -- it still gets a segment number)"></textarea>
+
+  <div class="tapzone" id="tapzone" tabindex="0">Click here, then press SPACE at each segment's start (or tap this box)</div>
+
+  <div>
+    <button id="undoBtn">Undo last tap</button>
+    <button id="resetBtn">Reset taps</button>
+    <button id="exportBtn">Export JSON</button>
+  </div>
+
+  <div class="status" id="status">0 taps recorded.</div>
+
+<script>
+  const audioFileInput = document.getElementById('audioFile');
+  const player = document.getElementById('player');
+  const transcriptEl = document.getElementById('transcript');
+  const tapzone = document.getElementById('tapzone');
+  const statusEl = document.getElementById('status');
+
+  let taps = [];
+
+  audioFileInput.addEventListener('change', () => {
+    const file = audioFileInput.files[0];
+    if (file) player.src = URL.createObjectURL(file);
+  });
+
+  function recordTap() {
+    if (player.paused) return;
+    taps.push(player.currentTime);
+    renderStatus();
+  }
+
+  tapzone.addEventListener('mousedown', recordTap);
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== transcriptEl) {
+      e.preventDefault();
+      recordTap();
+    }
+  });
+
+  document.getElementById('undoBtn').addEventListener('click', () => { taps.pop(); renderStatus(); });
+  document.getElementById('resetBtn').addEventListener('click', () => { taps = []; renderStatus(); });
+
+  // One segment per LINE (not per word) -- this is the key difference from
+  // the word-level tap_to_mark.html.
+  function gists() {
+    return transcriptEl.value.split('\n').map((l) => l.trim());
+  }
+
+  function renderStatus() {
+    const g = gists().filter((_, i) => i < gists().length); // keep blank lines as real segments
+    let msg = `${taps.length} taps recorded. ${g.length} line(s) in the gist box.`;
+    if (taps.length !== g.length && g.length > 0) {
+      msg += `\n(Mismatch: need exactly one tap per line before exporting.)`;
+    }
+    msg += '\n\n' + taps.map((t, i) => `#${i + 1}: ${t.toFixed(3)}s${g[i] ? '  -- ' + g[i] : '  (no gist)'}`).join('\n');
+    statusEl.textContent = msg;
+  }
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const g = gists();
+    if (g.length === 0) { alert('Paste at least one gist line first.'); return; }
+    if (taps.length !== g.length) {
+      alert(`Tap count (${taps.length}) does not match line count (${g.length}). Fix before exporting.`);
+      return;
+    }
+    const duration = player.duration || taps[taps.length - 1] + 1;
+    const result = g.map((gist, i) => ({
+      idx: i,
+      start_ms: Math.round(taps[i] * 1000),
+      end_ms: Math.round((i + 1 < taps.length ? taps[i + 1] : duration) * 1000),
+      gist: gist || null,
+      roman: null,
+    }));
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'segment_times.json';
+    a.click();
+  });
+
+  renderStatus();
+</script>
+</body>
+</html>
