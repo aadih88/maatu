@@ -1,4 +1,4 @@
-# Maatu (placeholder name)
+# Maatu
 
 Every app teaches you Kannada. Maatu teaches you your family's — learned at a mother's table, not from a book. A learner hears a real phrase recorded by a family member, sees what it means (meaning first, script optional), hears it broken into overlapping pieces, and tries saying it back.
 
